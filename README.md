@@ -115,6 +115,11 @@ one policy, so the cookie list and the policy page should cover all of them.
 
 ### Theme
 
+In Astro, `ConsentBanner` imports the vendor CSS as text with Vite's `?inline`.
+Before the banner starts, it inserts one `<style id="cc-vendor-css">` at the start
+of `<head>` so equal-specificity rules in `theme.css` still take precedence.
+Sites with a restrictive Content Security Policy must allow this inline style.
+
 `theme.css` reads a `--consent-*` contract with fallbacks for every value. Alias it to
 the site's tokens:
 
@@ -217,8 +222,8 @@ worse than it is.
 ## Testing from a host site
 
 The body of the `<script>` block in `ConsentBanner.astro` is not a contract. It is an
-import of `src/banner-runtime.ts` and may change shape in any release, so a test that
-slices it out of the component by text will break.
+import of `src/vendor-css.ts` followed by `src/banner-runtime.ts`. Tests that extract
+this script must handle CSS imports ending in `?inline` as default string exports.
 
 Test against `dist/consent-banner.js` instead. It is the same runtime, bundled as a
 self-contained IIFE and exported as `@ceaksan/consent-kit/dist/consent-banner.js`.

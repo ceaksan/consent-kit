@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-15)
+
+- Astro loads the vendor CSS with the banner script to avoid a render-blocking
+  stylesheet request. The plain HTML distribution is unchanged.
+
 ## 0.2.1 (2026-11-11)
 
 - `cookieDomain` sets the domain of the `cc_cookie` consent cookie, so sites on one
